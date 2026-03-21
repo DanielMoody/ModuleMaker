@@ -234,16 +234,16 @@ EOF
 # Block
 # ---------------------------------------------------
 
-cat > "$MODULE_PATH/src/Block/$BLOCK_CLASS.php" <<EOF
+cat > "$MODULE_PATH/src/Plugin/Block/$BLOCK_CLASS.php" <<EOF
 <?php
 
-namespace $BASE_NS\Block;
+namespace $BASE_NS\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 
 /**
  * @Block(
- *   id = "${MODULE}_block",
+ *   id = "${MODULE}_${BLOCK_CLASS}",
  *   admin_label = @Translation("$NAME Block")
  * )
  */
@@ -251,7 +251,7 @@ class $BLOCK_CLASS extends BlockBase {
 
   public function build(): array {
     return [
-      '#markup' => '$NAME block rendered.',
+      '#markup' => "$NAME block rendered.",
     ];
   }
 
